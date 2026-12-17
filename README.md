@@ -104,19 +104,7 @@ ren S:\EFI\Microsoft\Boot\bootmgfw.bak bootmgfw.efi
 - **Black screen and the PC turns off after picking Windows** - Windows crashed before it could show anything. Try another boot manager as `.bak`, then `GopWindow=0`, then `Int10=0`, and check `UWE.log`.
 - **0xc0000428 from the Windows Boot Manager** - set `ChainAsSelf=0`.
 - **0xc000000e when starting Windows 8 / 10 / 11** - the `.bak` is an older boot manager. See Multi-boot above.
-- **Don't chain UefiSeven, madtfix or Gop1024 behind the loader** - UltraWinEFI already does their jobs, and two video BIOSes conflict.
 
-## Building From Source:
-
-Freestanding C written from the UEFI, ACPI and VESA VBE specifications. No EDK2 or gnu-efi, and no code from UefiSeven or FlashBoot.
-
-```
-nasm -f bin -o int10.bin int10.asm
-clang -target x86_64-unknown-windows -ffreestanding -fshort-wchar -mno-red-zone -fno-stack-protector -fno-builtin -O2 -c uwe.c
-lld-link /subsystem:efi_application /entry:efi_main /nodefaultlib /out:UWELoader.efi uwe.o
-```
-
-`int10.h` holds the bytes of `int10.bin` as a C array, so nasm is only needed if you change the video BIOS.
 
 ## Credits & Compatibility:
 
