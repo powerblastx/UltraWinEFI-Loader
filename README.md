@@ -6,7 +6,7 @@ On a UEFI-only PC, stock Windows 7 either stops with a 0x79 MISMATCHED_HAL blue 
 NOTE: Use at your own risk and keep a backup of your EFI partition. Secure Boot must be turned off.
 
 <img width="638" height="91" alt="image" src="https://github.com/user-attachments/assets/9227494c-a8b2-4adc-90be-91af4bd15ffa" />
-
+<img width="1800" height="254" alt="UWE-Logo" src="https://github.com/user-attachments/assets/757168b6-eed5-4004-b28f-9e3e061beea1" />
 
 
 ## How It Works:
