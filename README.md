@@ -1,4 +1,6 @@
 # UltraWinEFI Loader - a UEFI boot loader for legacy Windows
+<img width="1800" height="254" alt="UWE-Logo" src="https://github.com/user-attachments/assets/757168b6-eed5-4004-b28f-9e3e061beea1" />
+
 UltraWinEFI Loader lets Windows XP, Vista, and 7 x64 boot on modern PCs (UEFI Class 3, no CSM / legacy BIOS). It runs before the Windows Boot Manager, fixes the things these older Windows versions expect from a PC, and then starts the Boot Manager that's already on the disk.
 
 On a UEFI-only PC, stock Windows 7 either stops with a 0x79 MISMATCHED_HAL blue screen or hangs at "Starting Windows", because there's no video BIOS (INT 10h) and the ACPI tables don't say the PC is PC-AT compatible. Windows Vista and 7 also only use graphics in the boot menu and boot screen at 1024x768 or 800x600, which most laptop screens don't offer. UltraWinEFI Loader fixes all three in memory, every boot, without changing any Windows files or the BCD.
@@ -6,7 +8,6 @@ On a UEFI-only PC, stock Windows 7 either stops with a 0x79 MISMATCHED_HAL blue 
 NOTE: Use at your own risk and keep a backup of your EFI partition. Secure Boot must be turned off.
 
 <img width="638" height="91" alt="image" src="https://github.com/user-attachments/assets/9227494c-a8b2-4adc-90be-91af4bd15ffa" />
-<img width="1800" height="254" alt="UWE-Logo" src="https://github.com/user-attachments/assets/757168b6-eed5-4004-b28f-9e3e061beea1" />
 
 
 ## How It Works:
