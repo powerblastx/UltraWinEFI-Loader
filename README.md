@@ -31,24 +31,6 @@ Every step is logged to `UWE.log` next to the loader. Each step can be switched 
 - Access to the EFI partition: Windows as administrator, or Windows PE / Windows Setup (Shift+F10)
 - Optional, for the XP / Vista / 7 boot animation, text screens and readable blue screens: [Vista-UEFI-Boot-Animation-Patcher](https://github.com/powerblastx/Vista-UEFI-Boot-Animation-Patcher)
 - For XP x64: set up to boot through a Vista-based winload with its own BCD entry, and XP's boot video driver patched for UEFI.
-## Install Steps (Installer Script):
-
-1. Download the release and unzip it. Keep `UWELoader.efi`, `UWE.ini` and `Install-UWE.cmd` together.
-2. Run `Install-UWE.cmd` as administrator, or from a Command Prompt in Windows PE / Setup.
-3. Choose **1 - Install or update**.
-4. Choose the EFI partition:
-   - **This PC's EFI partition** - mounts it for you (in Windows only)
-   - **A drive that already has a letter** - a USB stick, or a partition you gave a letter
-   - **Show all volumes** - lists every volume with diskpart; pick the EFI partition (a small FAT32 volume) and it gets a letter for you
-5. Choose where to install:
-   - `\EFI\Microsoft\Boot\bootmgfw.efi` - the "Windows Boot Manager" entry in the firmware
-   - `\EFI\Boot\bootx64.efi` - the fallback a PC uses when you boot the disk or USB stick itself
-   - or both
-6. Check the summary and type `Y` to start. `N` cancels without changing anything.
-
-The installer renames the boot manager to `.bak`, copies the loader in its place and creates `UWE.ini`. Running it again updates the loader and keeps your settings. If the file there is a new Windows boot manager (after Windows Setup or an update put one back), that one becomes the new `.bak`.
-
-The installer only uses commands built into Windows, so it also works in the Windows 7 Setup / PE command prompt.
 
 ## Install Steps (Installer Script):
  
@@ -68,6 +50,7 @@ The installer only uses commands built into Windows, so it also works in the Win
 The installer renames the boot manager to `.bak`, copies the loader in its place and creates `UWE.ini`. Running it again updates the loader and keeps your settings. When updating from 1.0, your `UWE.ini` is kept as it is: settings it doesn't have yet (`Int10Low`, `GopWindow=2`) use their defaults, so add them by hand if you need them. If the file there is a new Windows boot manager (after Windows Setup or an update put one back), that one becomes the new `.bak`.
  
 The installer only uses commands built into Windows, so it also works in the Windows 7 Setup / PE command prompt.
+
  
 ## Install Steps (Manual):
  
